@@ -1,6 +1,8 @@
 import {addToCart, calculateCartQuantity} from '../data/cart.js';
-import {products} from '../data/products.js';
+import {products, loadProducts} from '../data/products.js';
 import formatMoney from './utils/formatMoney.js';
+
+await loadProducts();
 
 let productsHTML = '';
 
