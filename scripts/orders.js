@@ -72,11 +72,11 @@ function productsListHTML(order) {
       </div>
 
       <div class="product-actions">
-        <a href="tracking.html">
-          <button class="track-package-button button-secondary">
-            Track package
-          </button>
-        </a>
+        <button class="track-package-button button-secondary js-track-package-button"
+        data-order-id="${order.id}"
+        data-product-id="${productDetails.productId}">
+          Track package
+        </button>
       </div>
     `;
   });
@@ -98,5 +98,14 @@ document.querySelectorAll('.js-buy-again-button')
           <span class="buy-again-message">Buy it again</span>
         `;
       }, 1000);
+    });
+  });
+
+document.querySelectorAll('.js-track-package-button')
+  .forEach((button) => {
+    button.addEventListener('click', () => {
+      const { orderId, productId } = button.dataset;
+
+      window.location.href = `tracking.html?orderId=${orderId}&productId=${productId}`;
     });
   });
