@@ -30,7 +30,14 @@ export function addToCart(productId) {
   });
 
   const quantitySelector = document.querySelector(`.js-quantity-selector-${productId}`);
-  const quantity = Number(quantitySelector.value);
+
+  let quantity;
+
+  if (quantitySelector) {
+    quantity = Number(quantitySelector.value);
+  }
+  
+  quantity = 1;
   const deliveryOptionId = deliveryOptions[0].id;
 
   if (matchingCartItem) {

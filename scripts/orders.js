@@ -2,6 +2,7 @@ import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 import formatMoney from './utils/formatMoney.js';
 import {orders} from '../data/orders.js';
 import {loadProducts, getProduct} from '../data/products.js';
+import {addToCart} from '../data/cart.js';
 
 await loadProducts();
 
@@ -63,7 +64,8 @@ function productsListHTML(order) {
         <div class="product-quantity">
           Quantity: ${productDetails.quantity}
         </div>
-        <button class="buy-again-button button-primary">
+        <button class="buy-again-button button-primary js-buy-again-button"
+        data-product-id="${productDetails.productId}">
           <img class="buy-again-icon" src="images/icons/buy-again.png">
           <span class="buy-again-message">Buy it again</span>
         </button>
@@ -81,3 +83,20 @@ function productsListHTML(order) {
 
   return productsListHTML;
 }
+
+document.querySelectorAll('.js-buy-again-button')
+  .forEach((button) => {
+    button.addEventListener('click', () => {
+      const { productId } = button.dataset;
+
+      addToCart(productId);
+
+      button.innerHTML = 'Added';
+      setTimeout(() => {
+        button.innerHTML = `
+          <img class="buy-again-icon" src="images/icons/buy-again.png">
+          <span class="buy-again-message">Buy it again</span>
+        `;
+      }, 1000);
+    });
+  });
