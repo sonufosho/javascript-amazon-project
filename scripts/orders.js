@@ -3,8 +3,11 @@ import formatMoney from './utils/formatMoney.js';
 import {orders} from '../data/orders.js';
 import {loadProducts, getProduct} from '../data/products.js';
 import {addToCart} from '../data/cart.js';
+import {amazonHeader} from './amazonHeader.js';
 
 await loadProducts();
+
+amazonHeader();
 
 let ordersHTML = '';
 

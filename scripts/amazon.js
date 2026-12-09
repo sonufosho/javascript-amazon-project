@@ -1,8 +1,11 @@
 import {addToCart, calculateCartQuantity} from '../data/cart.js';
 import {products, loadProducts} from '../data/products.js';
 import formatMoney from './utils/formatMoney.js';
+import {amazonHeader} from './amazonHeader.js';
 
 await loadProducts();
+
+amazonHeader();
 
 let productsHTML = '';
 

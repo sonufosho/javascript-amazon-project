@@ -1,8 +1,11 @@
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 import {getOrder} from '../data/orders.js';
 import {getProduct, loadProducts} from '../data/products.js';
+import {amazonHeader} from './amazonHeader.js';
 
 await loadProducts();
+
+amazonHeader();
 
 const url = new URL(window.location.href);
 const orderId = url.searchParams.get('orderId');
