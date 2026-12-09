@@ -21,11 +21,16 @@ matchingOrder.products.forEach((productDetails) => {
 
 const orderTimeString = dayjs(matchingOrderProduct.estimatedDeliveryTime).format('dddd, MMMM D');
 
+const today = dayjs();
+const orderTime = dayjs(matchingOrder.orderTime);
+const deliveryTime = dayjs(matchingOrderProduct.estimatedDeliveryTime);
+const percentProgress = ((today - orderTime) / (deliveryTime - orderTime)) * 100;
+
 const trackingHTML = `
   <a class="back-to-orders-link link-primary" href="orders.html">
     View all orders
   </a>
-  
+
   <div class="delivery-date">
     Arriving on ${orderTimeString}
   </div>
@@ -53,7 +58,7 @@ const trackingHTML = `
   </div>
 
   <div class="progress-bar-container">
-    <div class="progress-bar"></div>
+    <div class="progress-bar" style="width: ${percentProgress}%"></div>
   </div>
 `;
 
