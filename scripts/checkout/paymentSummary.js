@@ -84,6 +84,9 @@ export function renderPaymentSummary() {
   
       const order = await response.json();
       addOrder(order);
+
+      cart.slice(0, cart.length);
+      localStorage.removeItem('cart');
       
       window.location.href = 'orders.html';
     });
