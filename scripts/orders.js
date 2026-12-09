@@ -4,6 +4,7 @@ import {orders} from '../data/orders.js';
 import {loadProducts, getProduct} from '../data/products.js';
 import {addToCart} from '../data/cart.js';
 import {amazonHeader} from './amazonHeader.js';
+import {calculateCartQuantity} from '../data/cart.js';
 
 await loadProducts();
 
@@ -101,6 +102,8 @@ document.querySelectorAll('.js-buy-again-button')
           <span class="buy-again-message">Buy it again</span>
         `;
       }, 1000);
+
+      updateCartQuantity();
     });
   });
 
@@ -112,3 +115,10 @@ document.querySelectorAll('.js-track-package-button')
       window.location.href = `tracking.html?orderId=${orderId}&productId=${productId}`;
     });
   });
+
+function updateCartQuantity() {
+  let cartQuantity = calculateCartQuantity();
+
+  document.querySelector('.js-cart-quantity')
+    .innerHTML = cartQuantity;
+}
