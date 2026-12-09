@@ -32,12 +32,12 @@ export function addToCart(productId) {
   const quantitySelector = document.querySelector(`.js-quantity-selector-${productId}`);
 
   let quantity;
-
   if (quantitySelector) {
     quantity = Number(quantitySelector.value);
+  } else {
+    quantity = 1;
   }
-  
-  quantity = 1;
+
   const deliveryOptionId = deliveryOptions[0].id;
 
   if (matchingCartItem) {
