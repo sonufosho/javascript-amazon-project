@@ -1,4 +1,4 @@
-import {cart, calculateCartQuantity} from '../../data/cart.js';
+import {cart, calculateCartQuantity, clearCart} from '../../data/cart.js';
 import {getProduct} from '../../data/products.js';
 import {getDeliveryOption} from '../../data/deliveryOptions.js';
 import formatMoney from '../utils/formatMoney.js';
@@ -85,8 +85,7 @@ export function renderPaymentSummary() {
       const order = await response.json();
       addOrder(order);
 
-      cart.slice(0, cart.length);
-      localStorage.removeItem('cart');
+      clearCart();
       
       window.location.href = 'orders.html';
     });
