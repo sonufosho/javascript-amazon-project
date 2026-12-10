@@ -1,6 +1,5 @@
 import {addToCart, calculateCartQuantity} from '../data/cart.js';
 import {products, loadProducts} from '../data/products.js';
-import formatMoney from './utils/formatMoney.js';
 import {amazonHeader} from './amazonHeader.js';
 
 await loadProducts();
@@ -58,7 +57,7 @@ products.forEach((product) => {
       </div>
 
       <button class="add-to-cart-button button-primary js-add-to-cart-button"
-      data-product-id="${product.id}">
+        data-product-id="${product.id}">
         Add to Cart
       </button>
     </div>

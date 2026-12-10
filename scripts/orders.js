@@ -69,7 +69,7 @@ function productsListHTML(order) {
           Quantity: ${productDetails.quantity}
         </div>
         <button class="buy-again-button button-primary js-buy-again-button"
-        data-product-id="${productDetails.productId}">
+          data-product-id="${productDetails.productId}">
           <img class="buy-again-icon" src="images/icons/buy-again.png">
           <span class="buy-again-message">Buy it again</span>
         </button>
@@ -77,8 +77,8 @@ function productsListHTML(order) {
 
       <div class="product-actions">
         <button class="track-package-button button-secondary js-track-package-button"
-        data-order-id="${order.id}"
-        data-product-id="${productDetails.productId}">
+          data-order-id="${order.id}"
+          data-product-id="${productDetails.productId}">
           Track package
         </button>
       </div>
