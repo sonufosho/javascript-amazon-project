@@ -43,4 +43,12 @@ export function amazonHeader() {
       const searchText = document.querySelector('.js-search-bar').value;
       window.location.href = `amazon.html?search=${searchText}`;
     });
+  
+  document.querySelector('.js-search-bar')
+    .addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') {
+        const searchText = document.querySelector('.js-search-bar').value;
+        window.location.href = `amazon.html?search=${searchText}`;
+      }
+    });
 }
